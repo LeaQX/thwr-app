@@ -5,15 +5,19 @@ import LandmarkPage from './LandmarkPage';
 
 const FILTERS = [
   { key: 'all', label: 'All' },
-  { key: 'trail', label: 'Trails' },
-  { key: 'facility', label: 'Facilities' },
-  { key: 'viewpoint', label: 'Viewpoints' },
+  { key: 'bukit', label: 'Bukits' },
+  { key: 'lata', label: 'Rivers & Latas' },
+  { key: 'denai', label: 'Trails (Denai)' },
+  { key: 'gunung', label: 'Gunung' },
+  { key: 'pos', label: 'Posts' },
 ];
 
 const TYPE_COLORS = {
-  trail: '#166534',      // green
-  facility: '#004d46',   // dark teal
-  viewpoint: '#b45309',  // amber
+  bukit: '#5B7F3A',   // forest green
+  lata: '#0284C7',    // water blue
+  denai: '#B5651D',   // trail amber/brown
+  gunung: '#7C3AED',  // mountain purple
+  pos: '#004D46',     // checkpoint dark teal
 };
 
 function MapHome() {
@@ -21,12 +25,8 @@ function MapHome() {
   const [selected, setSelected] = useState(landmarks[0]);
   const navigate = useNavigate();
 
-  const visible = landmarks.filter(
-    lm => filter === 'all' || lm.type === filter
-  );
-
   return (
-    <div className="min-h-screen bg-stone-50 flex flex-col">
+    <div className="min-h-screen bg-stone-100 flex flex-col">
       {/* Header */}
       <header className="bg-[#004d46] text-white px-6 py-4 flex items-center justify-between shadow-md">
         <div>
@@ -52,9 +52,9 @@ function MapHome() {
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition ${
+                className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-300 ${
                   filter === f.key
-                    ? 'bg-[#004d46] text-white border-[#004d46]'
+                    ? 'bg-[#004d46] text-white border-[#004d46] shadow-md'
                     : 'bg-white text-stone-700 border-stone-300 hover:border-[#004d46]'
                 }`}
               >
@@ -63,31 +63,39 @@ function MapHome() {
             ))}
           </div>
 
-                    {/* Map container — transparent, no white box */}
-<div className="relative w-full">
-  <img
-    src="/map.png"
-    alt="Reserve map"
-    draggable={false}
-    className="w-full h-auto block select-none"
-    style={{
-      filter: 'drop-shadow(0 18px 24px rgba(0, 77, 70, 0.28)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18))',
-    }}
-  />
+          {/* Map container — floating outline shadow */}
+          <div className="relative w-full">
+            <img
+              src="/map.png"
+              alt="Reserve map"
+              draggable={false}
+              className="w-full h-auto block select-none"
+              style={{
+                filter:
+                  'drop-shadow(0 18px 24px rgba(0, 77, 70, 0.28)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18))',
+              }}
+            />
 
             {/* Pins */}
-            {visible.map(lm => {
+            {landmarks.map(lm => {
+              const isVisible = filter === 'all' || lm.type === filter;
               const isSelected = selected?.id === lm.id;
+
               return (
                 <button
                   key={lm.id}
-                  onClick={() => setSelected(lm)}
+                  onClick={() => isVisible && setSelected(lm)}
                   title={lm.name}
                   style={{
                     left: `${lm.x}%`,
                     top: `${lm.y}%`,
+                    pointerEvents: isVisible ? 'auto' : 'none',
                   }}
-                  className="group absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 focus:outline-none"
+                  className={`group absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 focus:outline-none transition-all duration-500 ease-out ${
+                    isVisible
+                      ? 'opacity-100 scale-100'
+                      : 'opacity-0 scale-50 -translate-y-3'
+                  }`}
                 >
                   {/* Floating ground shadow */}
                   <span
@@ -99,7 +107,7 @@ function MapHome() {
                     aria-hidden="true"
                   />
 
-                  {/* Pin body (lifts up on hover / selection) */}
+                  {/* Pin body */}
                   <span
                     style={{
                       background: TYPE_COLORS[lm.type] || '#004d46',
@@ -117,7 +125,7 @@ function MapHome() {
             })}
 
             {/* Legend inside map */}
-            <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-3 py-2 rounded-lg text-xs flex gap-4 shadow-md">
+            <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-3 py-2 rounded-lg text-xs flex flex-wrap gap-4 shadow-md">
               {Object.entries(TYPE_COLORS).map(([type, color]) => (
                 <span key={type} className="flex items-center gap-1.5 capitalize">
                   <span
@@ -132,7 +140,7 @@ function MapHome() {
         </div>
 
         {/* RIGHT: Side panel */}
-        <aside className="w-full lg:w-80 bg-white rounded-2xl shadow-[0_12px_30px_-10px_rgba(0,0,0,0.15)] border border-stone-200 p-6 flex flex-col">
+        <aside className="w-full lg:w-80 bg-white rounded-2xl shadow-[0_12px_30px_-10px_rgba(0,0,0,0.15)] border border-stone-200 p-6 flex flex-col transition-all duration-300">
           {selected ? (
             <>
               <span className="text-xs uppercase tracking-wider text-stone-400 font-semibold">
@@ -147,7 +155,7 @@ function MapHome() {
 
               <button
                 onClick={() => navigate(`/landmark/${selected.id}`)}
-                className="mt-5 w-full bg-[#004d46] hover:bg-[#003b35] text-white py-2.5 px-4 rounded-xl font-semibold text-sm transition shadow"
+                className="mt-5 w-full bg-[#004d46] hover:bg-[#003b35] text-white py-2.5 px-4 rounded-xl font-semibold text-sm transition-all duration-300 shadow hover:shadow-lg"
               >
                 View full details →
               </button>
