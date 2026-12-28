@@ -26,7 +26,7 @@ function MapHome() {
   );
 
   return (
-    <div className="min-h-screen bg-stone-50 flex flex-col">
+    <div className="min-h-screen bg-stone-100 flex flex-col">
       {/* Header */}
       <header className="bg-[#004d46] text-white px-6 py-4 flex items-center justify-between shadow-md">
         <div>
@@ -63,12 +63,12 @@ function MapHome() {
             ))}
           </div>
 
-          {/* Map container with deeper shadow */}
-          <div className="relative bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-[0_20px_50px_-12px_rgba(0,77,70,0.35),0_10px_20px_-10px_rgba(0,0,0,0.15)]">
+                    {/* Map container with deep shadow */}
+          <div className="relative bg-white rounded-2xl border border-stone-300/80 overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35),0_12px_25px_-10px_rgba(0,77,70,0.25)] hover:shadow-[0_30px_70px_-15px_rgba(0,0,0,0.45)] transition-shadow duration-300">
             <img
               src="/map.png"
               alt="Reserve map"
-              className="w-full h-auto block select-none"
+              className="w-full h-auto block select-none drop-shadow-sm"
               draggable={false}
             />
 
