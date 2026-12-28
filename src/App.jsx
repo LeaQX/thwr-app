@@ -63,12 +63,13 @@ function MapHome() {
             ))}
           </div>
 
-          {/* Map container */}
-          <div className="relative bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
+          {/* Map container with deeper shadow */}
+          <div className="relative bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-[0_20px_50px_-12px_rgba(0,77,70,0.35),0_10px_20px_-10px_rgba(0,0,0,0.15)]">
             <img
               src="/map.png"
               alt="Reserve map"
-              className="w-full h-auto block"
+              className="w-full h-auto block select-none"
+              draggable={false}
             />
 
             {/* Pins */}
@@ -82,19 +83,38 @@ function MapHome() {
                   style={{
                     left: `${lm.x}%`,
                     top: `${lm.y}%`,
-                    background: TYPE_COLORS[lm.type] || '#004d46',
                   }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full text-white flex items-center justify-center text-sm shadow-lg transition-transform hover:scale-110 ${
-                    isSelected ? 'ring-4 ring-amber-300 scale-110' : 'ring-2 ring-white'
-                  }`}
+                  className="group absolute -translate-x-1/2 -translate-y-1/2 w-10 h-10 focus:outline-none"
                 >
-                  📍
+                  {/* Floating ground shadow */}
+                  <span
+                    className={`absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-2 rounded-full bg-black/35 blur-[3px] transition-all duration-300 ease-out ${
+                      isSelected
+                        ? 'w-8 h-2 opacity-70 group-hover:w-9 group-hover:opacity-80'
+                        : 'w-6 h-2 opacity-40 group-hover:w-8 group-hover:opacity-70'
+                    }`}
+                    aria-hidden="true"
+                  />
+
+                  {/* Pin body (lifts up on hover / selection) */}
+                  <span
+                    style={{
+                      background: TYPE_COLORS[lm.type] || '#004d46',
+                    }}
+                    className={`relative flex items-center justify-center w-9 h-9 rounded-full text-white text-sm transition-all duration-300 ease-out ${
+                      isSelected
+                        ? 'ring-4 ring-amber-300 scale-110 -translate-y-1.5 shadow-[0_10px_15px_-4px_rgba(0,0,0,0.45)]'
+                        : 'ring-2 ring-white shadow-[0_6px_10px_-2px_rgba(0,0,0,0.35)] group-hover:-translate-y-1.5 group-hover:scale-110 group-hover:shadow-[0_12px_16px_-4px_rgba(0,0,0,0.45)]'
+                    }`}
+                  >
+                    📍
+                  </span>
                 </button>
               );
             })}
 
             {/* Legend inside map */}
-            <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-3 py-2 rounded-lg text-xs flex gap-4 shadow">
+            <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-3 py-2 rounded-lg text-xs flex gap-4 shadow-md">
               {Object.entries(TYPE_COLORS).map(([type, color]) => (
                 <span key={type} className="flex items-center gap-1.5 capitalize">
                   <span
@@ -109,7 +129,7 @@ function MapHome() {
         </div>
 
         {/* RIGHT: Side panel */}
-        <aside className="w-full lg:w-80 bg-white rounded-2xl shadow-lg border border-stone-200 p-6 flex flex-col">
+        <aside className="w-full lg:w-80 bg-white rounded-2xl shadow-[0_12px_30px_-10px_rgba(0,0,0,0.15)] border border-stone-200 p-6 flex flex-col">
           {selected ? (
             <>
               <span className="text-xs uppercase tracking-wider text-stone-400 font-semibold">
