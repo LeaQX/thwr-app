@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import landmarks from './landmarks';
 import LandmarkPage from './LandmarkPage';
+import PixelBackground from './PixelBackground';
 
 const FILTERS = [
   { key: 'all', label: 'All' },
@@ -25,10 +26,11 @@ function MapHome() {
   const [selected, setSelected] = useState(landmarks[0]);
   const navigate = useNavigate();
 
-  return (
-    <div className="min-h-screen bg-stone-100 flex flex-col">
-      {/* Header */}
-      <header className="bg-[#004d46] text-white px-6 py-4 flex items-center justify-between shadow-md">
+     return (
+    <div className="relative min-h-screen flex flex-col overflow-hidden">
+      <PixelBackground />
+            {/* Header */}
+       <header className="relative z-10 bg-[#004d46] text-white px-6 py-4 flex items-center justify-between shadow-md">
         <div>
           <h1 className="text-xl font-bold tracking-wide">
             Tengku Hassanal Wildlife Reserve
@@ -43,7 +45,7 @@ function MapHome() {
       </header>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto p-6 gap-6">
+      <div className="relative z-10 flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto p-6 gap-6">
         {/* LEFT: Map + filters */}
         <div className="flex-1">
           {/* Filter bar */}

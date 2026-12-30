@@ -81,7 +81,7 @@ const landmarks = [
     gallery: [],
     booking: {
       required: true,
-      url: 'https://forms.gle/YOUR_FORM_LINK_HERE',
+      url: 'https://forms.gle/v8cuaF2gdigdrrFZ6',
       price: 'FILL IN e.g. RM10',
       hours: 'FILL IN e.g. 8:00 AM – 5:00 PM',
     },
@@ -99,7 +99,7 @@ const landmarks = [
     gallery: [],
     booking: {
       required: true,
-      url: 'https://forms.gle/YOUR_FORM_LINK_HERE',
+      url: 'https://forms.gle/v8cuaF2gdigdrrFZ6',
       price: 'FILL IN',
       hours: 'FILL IN',
     },
@@ -138,7 +138,7 @@ const landmarks = [
     gallery: [],
     booking: {
       required: true,
-      url: 'https://forms.gle/YOUR_FORM_LINK_HERE',
+      url: 'https://forms.gle/v8cuaF2gdigdrrFZ6',
       price: 'FILL IN',
       hours: 'FILL IN',
     },
@@ -190,7 +190,7 @@ const landmarks = [
     gallery: [],
     booking: {
       required: true,
-      url: 'https://forms.gle/YOUR_FORM_LINK_HERE',
+      url: 'https://forms.gle/v8cuaF2gdigdrrFZ6',
       price: 'FILL IN',
       hours: 'FILL IN',
     },
@@ -216,7 +216,7 @@ const landmarks = [
     gallery: [],
     booking: {
       required: true,
-      url: 'https://forms.gle/YOUR_FORM_LINK_HERE',
+      url: 'https://forms.gle/v8cuaF2gdigdrrFZ6',
       price: 'FILL IN',
       hours: 'FILL IN',
     },
